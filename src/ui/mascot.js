@@ -197,6 +197,24 @@ for (const pose of Object.keys(POSES)) {
   for (const [from, to] of FACE) POSES[pose] = POSES[pose].replaceAll(from, to);
 }
 
+// ----- «Живые» части: глаза, уши и хвост получают классы -----
+// По ним CSS двигает только части котика (src/styles/components.css, «Живой котик»):
+// глаза смотрят на курсор и моргают, уши поворачиваются и подёргиваются, хвост виляет.
+const TAIL_RIGHT = 'M142 190 Q176 192 172 160 Q170 144 158 148';
+const TAIL_LEFT = 'M 58 190 Q 24 192 28 160 Q 30 144 42 148';
+for (const pose of Object.keys(POSES)) {
+  let b = POSES[pose];
+  b = b.replaceAll(`<path d="${TAIL_RIGHT}"`, `<path class="cat-tail cat-tail-r" d="${TAIL_RIGHT}"`);
+  b = b.replaceAll(`<path d="${TAIL_LEFT}"`, `<path class="cat-tail cat-tail-l" d="${TAIL_LEFT}"`);
+  for (const [part, cls] of [['outerL', 'cat-ear-l'], ['innerL', 'cat-ear-l'], ['outerR', 'cat-ear-r'], ['innerR', 'cat-ear-r']]) {
+    b = b.replaceAll(`<path d="${EARS.up[part]}"`, `<path class="${cls}" d="${EARS.up[part]}"`);
+  }
+  // Глаз = тёмный кружок + маленький блик; оба в одной группе, чтобы смотреть и моргать вместе.
+  b = b.replace(/<circle cx="([\d.]+)" cy="([\d.]+)" r="10\.5" fill="var\(--coat-eye\)"\/>/g, (m, cx, cy) =>
+    `<g class="cat-eye">${m}<circle class="cat-shine" cx="${Number(cx) + 3.5}" cy="${Number(cy) - 3.5}" r="3" fill="#ffffff" opacity="0.9"/></g>`);
+  POSES[pose] = b;
+}
+
 let counter = 0;
 
 // SVG-строка котика. label — подпись для программ чтения с экрана
@@ -217,7 +235,7 @@ export function mascot(pose = 'greet', { size = 120, label = '', cat = currentCa
   const colors = { eye: kitty.colors.line, mouth: kitty.colors.line, ...kitty.colors };
   const vars = Object.entries(colors).map(([k, v]) => `--coat${k === 'coat' ? '' : `-${k}`}: ${v}`).join('; ');
   return `<svg class="mascot mascot-${name} cat-${kitty.id}" viewBox="-15 0 230 220" width="${size}" height="${height}" ${a11y}
-    style="overflow: visible; ${vars}">${body.replaceAll('-UID', `-${uid}`)}</svg>`;
+    style="overflow: visible; ${vars}; --blink-delay: ${((counter * 1.37) % 5).toFixed(2)}s">${body.replaceAll('-UID', `-${uid}`)}</svg>`;
 }
 
 // Подпись позы (если картинка несёт смысл): «Мензурка с лупой».

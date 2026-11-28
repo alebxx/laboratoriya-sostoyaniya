@@ -12,8 +12,10 @@ import './styles/components.css';
 
 import { startRouter } from './router.js';
 import { setupLayout } from './ui/layout.js';
+import { setupCatLife } from './ui/catLife.js';
 
 setupLayout();
+setupCatLife();
 startRouter();
 
 // Офлайн-режим: после первой загрузки сайт работает и без интернета.

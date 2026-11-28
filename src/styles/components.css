@@ -1342,24 +1342,108 @@ body *:not(h1, h1 *, h2, h2 *, h3, h3 *, .stats strong, .logo, .logo *, .nav-ste
   }
 }
 
-/* ----- Котик подпрыгивает при наведении мышки (и при касании) ----- */
-.mascot {
-  transform-origin: 50% 100%;
-}
-
+/* ----- Живой котик -----
+   Двигается не картинка целиком, а части котика:
+   — глаза смотрят на курсор (src/ui/catLife.js задаёт --look-x и --look-y от -1 до 1) и иногда моргают;
+   — уши чуть поворачиваются в сторону курсора, при наведении — подёргиваются;
+   — хвост тихо покачивается, при наведении — виляет.
+   Если в системе включено «уменьшить движение», котик стоит спокойно. */
 @media (prefers-reduced-motion: no-preference) {
-  .mascot:hover,
-  .mascot:active {
-    animation: cat-hop 0.7s ease-out;
+  .mascot .cat-eye {
+    transform-box: fill-box;
+    transform-origin: center;
+    translate: calc(var(--look-x, 0) * 4.5px) calc(var(--look-y, 0) * 3.5px);
+    transition: translate 0.18s ease-out;
+    animation: cat-blink 6s infinite;
+    animation-delay: var(--blink-delay, 0s);
   }
 
-  @keyframes cat-hop {
-    0% { transform: translateY(0) rotate(0) scale(1, 1); }
-    18% { transform: translateY(0) scale(1.06, 0.92); }
-    45% { transform: translateY(-14px) rotate(-4deg) scale(0.97, 1.04); }
-    70% { transform: translateY(0) rotate(3deg) scale(1.04, 0.96); }
-    85% { transform: translateY(-3px) rotate(-1deg); }
-    100% { transform: translateY(0) rotate(0) scale(1, 1); }
+  .mascot .cat-shine {
+    translate: calc(var(--look-x, 0) * 1px) calc(var(--look-y, 0) * 1px);
+    transition: translate 0.18s ease-out;
+  }
+
+  .mascot .cat-ear-l,
+  .mascot .cat-ear-r {
+    transform-box: view-box;
+    rotate: calc(var(--look-x, 0) * 7deg);
+    transition: rotate 0.25s ease-out;
+  }
+
+  .mascot .cat-ear-l {
+    transform-origin: 68px 66px;
+  }
+
+  .mascot .cat-ear-r {
+    transform-origin: 132px 66px;
+  }
+
+  .mascot .cat-tail {
+    transform-box: view-box;
+    animation: tail-sway 3.4s ease-in-out infinite;
+  }
+
+  .mascot .cat-tail-r {
+    transform-origin: 146px 188px;
+  }
+
+  .mascot .cat-tail-l {
+    transform-origin: 54px 188px;
+    animation-direction: reverse;
+  }
+
+  /* При наведении (или касании): уши подёргиваются, хвост виляет. */
+  .mascot:hover .cat-ear-l,
+  .mascot:active .cat-ear-l {
+    animation: ear-twitch-l 0.6s ease-in-out;
+  }
+
+  .mascot:hover .cat-ear-r,
+  .mascot:active .cat-ear-r {
+    animation: ear-twitch-r 0.6s ease-in-out 0.15s;
+  }
+
+  .mascot:hover .cat-tail,
+  .mascot:active .cat-tail {
+    animation: tail-wag 0.5s ease-in-out 3;
+  }
+
+  /* Уши под шапочкой и колпаком не шевелятся. */
+  .mascot-sleep .cat-ear-l,
+  .mascot-sleep .cat-ear-r,
+  .mascot-diploma .cat-ear-l,
+  .mascot-diploma .cat-ear-r {
+    rotate: none;
+    animation: none !important;
+  }
+
+  @keyframes cat-blink {
+    0%, 93%, 100% { scale: 1 1; }
+    95% { scale: 1 0.1; }
+    97% { scale: 1 1; }
+  }
+
+  @keyframes tail-sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(4deg); }
+  }
+
+  @keyframes tail-wag {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-12deg); }
+    75% { transform: rotate(12deg); }
+  }
+
+  @keyframes ear-twitch-l {
+    0%, 100% { transform: rotate(0); }
+    30% { transform: rotate(-14deg); }
+    60% { transform: rotate(6deg); }
+  }
+
+  @keyframes ear-twitch-r {
+    0%, 100% { transform: rotate(0); }
+    30% { transform: rotate(14deg); }
+    60% { transform: rotate(-6deg); }
   }
 }
 
