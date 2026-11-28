@@ -20,7 +20,7 @@ export async function renderPilot(root) {
   const pilot = settings.pilot;
   if (!pilot?.enabled) {
     root.innerHTML = `
-      <h1>Пилотное исследование</h1>
+      <div class="page-head"><h1>Пилотное исследование</h1>${mascot('clipboard', { size: 96 })}</div>
       <p class="notice">Режим пилотного исследования выключен. Его включают в разделе «Настройки и данные».</p>
       <p><a class="btn" href="#/settings">Открыть настройки</a></p>`;
     return;
@@ -43,7 +43,7 @@ async function renderOverview(root, settings) {
   const afterDue = isAfterDue(pilot, today);
 
   root.innerHTML = `
-    <h1>Пилотное исследование</h1>
+    <div class="page-head"><h1>Пилотное исследование</h1>${mascot('clipboard', { size: 96 })}</div>
     ${after?.completedAt ? `
       <section class="card card-important with-mascot">
         ${mascot('diploma', { size: 96 })}

@@ -38,8 +38,9 @@ describe('мягкие поздравления за регулярность', 
 });
 
 describe('талисман «Пипетка»', () => {
-  it('9 поз, каждая — SVG без внешних ссылок и картинок', () => {
-    expect(MASCOT_POSES).toEqual(['greet', 'magnifier', 'notebook', 'sprouts', 'diploma', 'lock', 'breathe', 'oops', 'sleep']);
+  it('19 поз, каждая — SVG без внешних ссылок и картинок', () => {
+    expect(MASCOT_POSES).toEqual(['greet', 'magnifier', 'notebook', 'sprouts', 'diploma', 'lock', 'breathe', 'oops', 'sleep',
+      'pencil', 'stopwatch', 'telescope', 'heart', 'backpack', 'book', 'lightbulb', 'clipboard', 'gear', 'party']);
     for (const pose of MASCOT_POSES) {
       const svg = mascot(pose);
       expect(svg.startsWith('<svg')).toBe(true);
@@ -73,7 +74,7 @@ describe('талисман «Пипетка»', () => {
 });
 
 describe('выбор котика', () => {
-  it('8 котиков, у каждого все 9 поз без заготовок редактора', () => {
+  it('8 котиков, у каждого все 19 поз без заготовок редактора', () => {
     expect(CATS.map((c) => c.id)).toEqual(['pipetka', 'menzurka', 'kolba', 'buretka', 'retorta', 'kaplya', 'stupka', 'probirka']);
     for (const c of CATS) {
       for (const pose of MASCOT_POSES) {

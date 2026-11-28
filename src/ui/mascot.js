@@ -117,8 +117,45 @@ const LABELS = {
   "lock": "держит замочек",
   "breathe": "спокойно дышит",
   "oops": "уронила колбу",
-  "sleep": "спит в ночном колпаке"
+  "sleep": "спит в ночном колпаке",
+  "pencil": "пишет карандашом",
+  "stopwatch": "держит секундомер",
+  "telescope": "смотрит в подзорную трубу",
+  "heart": "держит сердечко",
+  "backpack": "собирает рюкзак",
+  "book": "читает книгу",
+  "lightbulb": "придумала идею",
+  "clipboard": "отмечает галочки в анкете",
+  "gear": "крутит шестерёнку",
+  "party": "радуется в конфетти"
 };
+
+// ----- Новые позы: тот же котик, что в «приветствии», но с другим предметом -----
+// Предметы стоят там же, где колба (слева внизу), и берут цвет раздела из --m.
+const LINE = 'stroke="var(--coat-line)" stroke-linejoin="round" stroke-linecap="round"';
+const PAPER = '#fffdf8';
+const PROPS = {
+  pencil: `<g transform="rotate(-35 20 185)"><rect x="12" y="148" width="14" height="52" rx="3" fill="var(--m, #e0a82e)" ${LINE} stroke-width="4.5"/><path d="M12 200 L19 215 L26 200 Z" fill="#f2dcb3" ${LINE} stroke-width="4.5"/><path d="M12 157 H26" ${LINE} stroke-width="4"/></g>`,
+  stopwatch: `<rect x="12" y="152" width="12" height="9" rx="2" fill="var(--m, #1c8f95)" ${LINE} stroke-width="4"/><circle cx="18" cy="186" r="22" fill="${PAPER}" ${LINE} stroke-width="5"/><path d="M18 186 V171 M18 186 L28 192" fill="none" stroke="var(--m, #1c8f95)" stroke-width="4.5" stroke-linecap="round"/>`,
+  telescope: `<path d="M16 198 L6 216 M16 198 L26 216" fill="none" ${LINE} stroke-width="4.5"/><g transform="rotate(-28 18 186)"><rect x="-8" y="176" width="40" height="18" rx="5" fill="var(--m, #7d5ccf)" ${LINE} stroke-width="4.5"/><rect x="30" y="172" width="14" height="26" rx="4" fill="${PAPER}" ${LINE} stroke-width="4.5"/></g>`,
+  heart: `<path d="M18 212 C-8 194 -6 166 9 166 C15 166 18 171 18 175 C18 171 21 166 27 166 C42 166 44 194 18 212 Z" fill="var(--m, #b84379)" ${LINE} stroke-width="4.5"/><path d="M6 178 Q8 172 13 172" fill="none" stroke="${PAPER}" stroke-width="3" stroke-linecap="round"/>`,
+  backpack: `<path d="M8 166 V158 Q18 149 28 158 V166" fill="none" ${LINE} stroke-width="4.5"/><rect x="-4" y="164" width="44" height="48" rx="12" fill="var(--m, #c0607a)" ${LINE} stroke-width="5"/><rect x="6" y="184" width="24" height="14" rx="4" fill="${PAPER}" ${LINE} stroke-width="4"/>`,
+  book: `<path d="M-10 176 Q4 170 18 178 Q32 170 46 176 V208 Q32 202 18 210 Q4 202 -10 208 Z" fill="${PAPER}" ${LINE} stroke-width="4.5"/><path d="M18 178 V210" ${LINE} stroke-width="4"/><path d="M-2 186 H10 M-2 194 H10 M26 186 H38 M26 194 H38" fill="none" stroke="var(--m, #7d5ccf)" stroke-width="3" stroke-linecap="round"/>`,
+  lightbulb: `<path d="M18 150 V144 M-6 164 L-11 160 M42 164 L47 160" fill="none" stroke="#e0a82e" stroke-width="3.5" stroke-linecap="round"/><circle cx="18" cy="178" r="18" fill="#fff1bd" ${LINE} stroke-width="4.5"/><path d="M11 176 Q18 166 25 176" fill="none" stroke="#e0a82e" stroke-width="3" stroke-linecap="round"/><rect x="10" y="194" width="16" height="15" rx="3" fill="var(--m, #7d5ccf)" ${LINE} stroke-width="4"/>`,
+  clipboard: `<rect x="-6" y="160" width="44" height="54" rx="6" fill="${PAPER}" ${LINE} stroke-width="5"/><rect x="6" y="153" width="20" height="12" rx="3" fill="var(--m, #3e4858)" ${LINE} stroke-width="4"/><path d="M3 181 L8 186 L15 177 M3 198 L8 203 L15 194" fill="none" stroke="var(--m, #3e4858)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 182 H31 M21 199 H31" fill="none" ${LINE} stroke-width="3"/>`,
+  gear: `<circle cx="18" cy="188" r="18" fill="none" stroke="var(--m, #8e8389)" stroke-width="9" stroke-dasharray="7 6"/><circle cx="18" cy="188" r="14" fill="var(--m, #8e8389)" ${LINE} stroke-width="4"/><circle cx="18" cy="188" r="5" fill="${PAPER}" ${LINE} stroke-width="3.5"/>`,
+  party: `<circle cx="0" cy="44" r="4.5" fill="#d9768f"/><circle cx="200" cy="66" r="4.5" fill="#8f73d9"/><rect x="20" y="16" width="8" height="8" rx="1.5" transform="rotate(20 24 20)" fill="#e0a82e"/><rect x="172" y="24" width="8" height="8" rx="1.5" transform="rotate(-25 176 28)" fill="#2aa4a9"/><path d="M-8 118 l9 -5 M208 104 l-9 -5 M186 140 l7 4" fill="none" stroke="#d9768f" stroke-width="3.5" stroke-linecap="round"/><path d="M4 160 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 Z" fill="#e0a82e"/>`,
+};
+{
+  // Основа — поза «приветствие» без колбы.
+  const flaskAt = POSES.greet.indexOf('<g transform="translate(-6 56)">');
+  const base = POSES.greet.slice(0, flaskAt);
+  for (const [name, prop] of Object.entries(PROPS)) POSES[name] = base + prop;
+  // Радость: глаза-дужки «^ ^» вместо кружков.
+  POSES.party = POSES.party
+    .replace('<circle cx="74" cy="98" r="10.5" fill="var(--coat-line)"/>', '')
+    .replace('<circle cx="126" cy="98" r="10.5" fill="var(--coat-line)"/>', '<path d="M63 102 Q74 88 85 102 M115 102 Q126 88 137 102" fill="none" stroke="var(--coat-eye)" stroke-width="5" stroke-linecap="round"/>');
+}
 
 export const MASCOT_POSES = Object.keys(POSES);
 

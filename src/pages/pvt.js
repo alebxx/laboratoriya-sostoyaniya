@@ -16,6 +16,7 @@ import { PVT_INSTRUCTION, PVT_PREPARATION } from '../data/pvtTexts.js';
 import { DEVICE_TYPES } from './onboarding.js';
 import { sliderHtml, setupSliders, readSlider } from '../ui/fields.js';
 import { escapeHtml, formatDateTime } from '../ui/helpers.js';
+import { mascot } from '../ui/mascot.js';
 import { icon } from '../ui/icons.js';
 import { getTheme, effectiveTheme } from '../ui/layout.js';
 
@@ -46,7 +47,7 @@ export async function renderPvt(root) {
     const usualTime = usualStartTime(sessions);
 
     root.innerHTML = `
-      <h1 class="card-title metric-test" style="font-size:1.85rem"><span class="metric-badge">${icon('Timer', 22)}</span>Тест внимания</h1>
+      <div class="page-head"><h1 class="card-title metric-test" style="font-size:1.85rem"><span class="metric-badge">${icon('Timer', 22)}</span>Тест внимания</h1>${mascot('stopwatch', { size: 96 })}</div>
       <p class="lead">Трёхминутный тест на время реакции (вариант PVT-B). Он измеряет, насколько быстро и стабильно вы реагируете на сигнал, — это показатель бдительности, а не стресса.</p>
 
       ${practice ? `

@@ -62,7 +62,7 @@ export async function renderHypothesisNew(root) {
   // ----- Шаг 1. Вопрос -----
   function step1() {
     root.innerHTML = `
-      <h1>Новая гипотеза</h1>
+      <div class="page-head"><h1>Новая гипотеза</h1>${mascot('notebook', { size: 96 })}</div>
       ${stepsHtml()}
       ${parent ? `<p class="notice">Новая гипотеза на основе прежней. Вопрос и план скопированы — их можно изменить до фиксации.</p>` : ''}
       <section class="card">
@@ -94,7 +94,7 @@ export async function renderHypothesisNew(root) {
     const factorMedian = factorValues.length ? median(factorValues) : null;
 
     root.innerHTML = `
-      <h1>Новая гипотеза</h1>
+      <div class="page-head"><h1>Новая гипотеза</h1>${mascot('notebook', { size: 96 })}</div>
       ${stepsHtml()}
       <form id="plan" class="card" novalidate>
         <h2>Шаг 2. План проверки</h2>
@@ -196,7 +196,7 @@ export async function renderHypothesisNew(root) {
     const factor = metric(w.plan.factorKey);
     const outcome = metric(w.plan.outcomeKey);
     root.innerHTML = `
-      <h1>Новая гипотеза</h1>
+      <div class="page-head"><h1>Новая гипотеза</h1>${mascot('notebook', { size: 96 })}</div>
       ${stepsHtml()}
       <section class="card">
         <h2>Шаг 3. Фиксация</h2>

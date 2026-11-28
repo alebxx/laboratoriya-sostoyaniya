@@ -38,7 +38,7 @@ export async function renderExperimentView(root) {
 
   root.innerHTML = `
     <p><a href="${back}">← ${backLabel}</a></p>
-    <h1>${isStrategy ? `Проверка стратегии: ${escapeHtml(exp.conditionA)}` : 'Самоэксперимент'}</h1>
+    <div class="page-head"><h1>${isStrategy ? `Проверка стратегии: ${escapeHtml(exp.conditionA)}` : 'Самоэксперимент'}</h1>${mascot(r ? 'magnifier' : 'sprouts', { size: 96 })}</div>
     <section class="card">
       <p><strong>A:</strong> ${escapeHtml(exp.conditionA)}<br /><strong>B:</strong> ${escapeHtml(exp.conditionB)}</p>
       <p class="hint">Сравнивается: ${escapeHtml(outcome?.label || exp.outcomeKey)}. Ожидание: в дни A ${exp.direction === 'higher' ? 'выше' : 'ниже'}, чем в дни B.

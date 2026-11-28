@@ -1222,14 +1222,10 @@ tr.is-today {
 
 /* ----- «Светлая студия»: надзаголовок, выделенное слово, первый экран, цифры ----- */
 
-/* Надзаголовок: маленькие прописные буквы с разрядкой. */
+/* Надзаголовок над главным заголовком — тем же шрифтом, что и весь текст, приглушённым цветом. */
 .eyebrow {
   margin: 0 0 14px;
   color: var(--text-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
 }
 
 /* Слово с переходом цвета роза → лаванда (только в крупных заголовках). */
@@ -1292,7 +1288,7 @@ tr.is-today {
   display: block;
   font-family: var(--font-display);
   font-size: 2.4rem;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
   color: var(--text);
 }
@@ -1303,4 +1299,86 @@ tr.is-today {
 
 .hero .grad-text {
   white-space: nowrap;
+}
+
+/* =====================================================================
+   ЕДИНЫЙ ТЕКСТ. Все надписи, кроме заголовков, — один шрифт (Manrope),
+   один размер и одна жирность: обычный текст, подсказки, надзаголовки,
+   кнопки, меню, поля, таблицы. (На графиках — то же, см. src/ui/charts.js.)
+   Исключения: заголовки и крупные цифры, логотип, номер шага в кружке,
+   код участника (моноширинный), экран теста и счётчик дыхания — у них свой вид.
+   ===================================================================== */
+body *:not(h1, h1 *, h2, h2 *, h3, h3 *, .stats strong, .logo, .logo *, .nav-step, .code,
+  .pvt-overlay, .pvt-overlay *, .breath-seconds, svg, svg *) {
+  font-family: var(--font) !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* ----- Заголовок страницы с котиком справа ----- */
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 8px 0 18px;
+}
+
+.page-head h1 {
+  margin: 0;
+  min-width: 0;
+}
+
+.page-head .mascot {
+  flex: none;
+}
+
+@media (max-width: 480px) {
+  .page-head .mascot {
+    width: 68px;
+    height: auto;
+  }
+}
+
+/* ----- Котик подпрыгивает при наведении мышки (и при касании) ----- */
+.mascot {
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot:hover,
+  .mascot:active {
+    animation: cat-hop 0.7s ease-out;
+  }
+
+  @keyframes cat-hop {
+    0% { transform: translateY(0) rotate(0) scale(1, 1); }
+    18% { transform: translateY(0) scale(1.06, 0.92); }
+    45% { transform: translateY(-14px) rotate(-4deg) scale(0.97, 1.04); }
+    70% { transform: translateY(0) rotate(3deg) scale(1.04, 0.96); }
+    85% { transform: translateY(-3px) rotate(-1deg); }
+    100% { transform: translateY(0) rotate(0) scale(1, 1); }
+  }
+}
+
+/* Закрытый котик: виден, но приглушён; под ним — за что откроется. */
+.cat-option.is-locked {
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+.cat-option.is-locked .mascot {
+  filter: grayscale(1);
+  opacity: 0.45;
+}
+
+.cat-lock {
+  display: block;
+  color: var(--text-muted);
+}
+
+.cat-lock .icon {
+  margin-right: 4px;
 }

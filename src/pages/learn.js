@@ -17,7 +17,7 @@ export function renderLearn(root) {
   }
   root.innerHTML = `
     <div class="with-mascot">
-      ${mascot('magnifier', { size: 96 })}
+      ${mascot('book', { size: 96 })}
       <div>
         <h1 style="margin-top:0">Как это устроено</h1>
         <p class="lead">Короткие объяснения простым языком: что измеряет сайт, чего он не может и как читать результаты.</p>

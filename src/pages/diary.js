@@ -47,7 +47,7 @@ export async function renderDiary(root) {
   let experiment = (await getAll('experiments')).find((e) => e.strategyId && !e.result && conditionForDay(e, day));
 
   root.innerHTML = `
-    <h1>Дневник</h1>
+    <div class="page-head"><h1>Дневник</h1>${mascot('pencil', { size: 96 })}</div>
     <p role="status" id="status" class="status ${flash ? 'pop' : ''}">${statusInner(flash)}</p>
     ${showCareCard ? careCardHtml() : ''}
 

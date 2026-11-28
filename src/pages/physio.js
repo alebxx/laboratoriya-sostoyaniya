@@ -27,7 +27,7 @@ export async function renderPhysio(root) {
   const records = (await getAll('physio')).sort((a, b) => b.measuredAt.localeCompare(a.measuredAt)).slice(0, 20);
 
   root.innerHTML = `
-    <h1 class="card-title metric-pulse" style="font-size:1.85rem"><span class="metric-badge">${icon('HeartPulse', 22)}</span>Пульс и давление</h1>
+    <div class="page-head"><h1 class="card-title metric-pulse" style="font-size:1.85rem"><span class="metric-badge">${icon('HeartPulse', 22)}</span>Пульс и давление</h1>${mascot('heart', { size: 96 })}</div>
     <p role="status" id="status" class="status ${flash ? 'pop' : ''}">${statusInner(flash)}</p>
     <p class="notice">Здесь можно записывать собственные измерения — это необязательно.
       Сайт <strong>не оценивает</strong> значения, не сравнивает их с нормами и не делает выводов о здоровье или стрессе.</p>

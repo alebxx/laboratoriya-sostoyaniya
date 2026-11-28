@@ -13,6 +13,7 @@ import { generateSchedule, scheduleSeed, EXPERIMENT_LIMITS } from '../logic/alte
 import { dayKeyFor, addDays } from '../logic/dates.js';
 import { makeId } from '../logic/id.js';
 import { WHY_RANDOM } from '../data/hypothesisTexts.js';
+import { mascot } from '../ui/mascot.js';
 import { escapeHtml } from '../ui/helpers.js';
 import { getParam } from '../router.js';
 
@@ -43,7 +44,7 @@ export async function renderExperimentNew(root) {
 
   root.innerHTML = `
     <p><a href="${back}">← ${strategy ? 'Библиотека стратегий' : 'Самоэксперименты'}</a></p>
-    <h1>${strategy ? `Проверить на себе: ${escapeHtml(strategy.title)}` : 'Новый самоэксперимент'}</h1>
+    <div class="page-head"><h1>${strategy ? `Проверить на себе: ${escapeHtml(strategy.title)}` : 'Новый самоэксперимент'}</h1>${mascot('lock', { size: 96 })}</div>
     ${strategy ? `<p>${escapeHtml(strategy.description)}</p>` : ''}
 
     <section class="card card-important">

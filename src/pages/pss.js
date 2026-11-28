@@ -14,6 +14,7 @@ import { canTake, changeFromPrevious, scoreRanges } from '../logic/pss.js';
 import { dayKeyFor } from '../logic/dates.js';
 import { pssFormHtml, setupPssForm } from '../ui/pssForm.js';
 import { formatDateTime } from '../ui/helpers.js';
+import { mascot } from '../ui/mascot.js';
 import { icon } from '../ui/icons.js';
 
 const NOT_DIAGNOSIS = `Это не диагноз и не медицинская оценка:
@@ -35,7 +36,7 @@ export async function renderPss(root) {
   const status = canTake(results, dayKeyFor());
 
   root.innerHTML = `
-    <h1 class="card-title metric-pss" style="font-size:1.85rem"><span class="metric-badge">${icon('ClipboardCheck', 22)}</span>PSS-10: шкала воспринимаемого стресса</h1>
+    <div class="page-head"><h1 class="card-title metric-pss" style="font-size:1.85rem"><span class="metric-badge">${icon('ClipboardCheck', 22)}</span>PSS-10: шкала воспринимаемого стресса</h1>${mascot('clipboard', { size: 96 })}</div>
     <section class="card"><p>${escapeHtml(PSS_DESCRIPTION)}</p></section>
     <section class="card card-important"><p>${NOT_DIAGNOSIS}</p></section>
     <div id="pss-area"></div>

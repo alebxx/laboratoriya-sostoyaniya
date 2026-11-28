@@ -9,6 +9,7 @@ import { STRATEGIES, isPlaceholder, getStrategy } from '../data/strategies.js';
 import { activeExperiment, experimentProgress } from '../logic/cycle.js';
 import { dayKeyFor } from '../logic/dates.js';
 import { escapeHtml } from '../ui/helpers.js';
+import { mascot } from '../ui/mascot.js';
 import { icon } from '../ui/icons.js';
 
 export async function renderStrategies(root) {
@@ -18,7 +19,7 @@ export async function renderStrategies(root) {
   const tested = new Set(experiments.filter((e) => e.strategyId && e !== active).map((e) => e.strategyId));
 
   root.innerHTML = `
-    <h1>Шаг 3. Проверь: библиотека стратегий</h1>
+    <div class="page-head"><h1>Шаг 3. Проверь: библиотека стратегий</h1>${mascot('greet', { size: 96 })}</div>
     <p class="lead">То, что помогает одним, может не помогать другим. Выберите стратегию и проверьте её на себе:
       сайт случайно распределит дни «со стратегией» и «без неё», а потом сравнит их.</p>
 

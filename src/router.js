@@ -5,6 +5,7 @@
 // =====================================================================
 import { getSetting, setSetting, getAll } from './db/repo.js';
 import { mascot, setMascotCat } from './ui/mascot.js';
+import { refreshUnlocks } from './db/unlocks.js';
 import { markCurrentNav } from './ui/layout.js';
 import { renderOnboarding } from './pages/onboarding.js';
 import { renderHome } from './pages/home.js';
@@ -88,6 +89,8 @@ async function render() {
   if ((await getSetting('showPhysio')) === undefined) {
     await setSetting('showPhysio', (await getAll('physio')).length > 0);
   }
+  // Новые котики открываются за дни с записями и за шаги цикла.
+  if (path !== '/onboarding') await refreshUnlocks();
   // Котик-персонаж, выбранный пользователем (по умолчанию — Пипетка).
   setMascotCat(await getSetting('cat', null));
   document.getElementById('offline-mascot').innerHTML = mascot('oops', { size: 40 });

@@ -8,7 +8,7 @@ import { exportAllData, exportStoreCsv, importAllData, CSV_TABLES } from '../db/
 import { setTheme, themePickerHtml, setupThemePicker } from '../ui/layout.js';
 import { icon } from '../ui/icons.js';
 import { catPickerHtml, readCatPicker } from '../ui/catPicker.js';
-import { setMascotCat, DEFAULT_CAT, catName } from '../ui/mascot.js';
+import { setMascotCat, DEFAULT_CAT, catName, mascot } from '../ui/mascot.js';
 import { downloadFile, formatDateTime, fileDate, escapeHtml, showStatus } from '../ui/helpers.js';
 import { DEVICE_TYPES } from './onboarding.js';
 import { MIN_AGE } from '../config.js';
@@ -21,7 +21,7 @@ export async function renderSettings(root) {
   const demoPresent = hasDemoData(await getAllData());
 
   root.innerHTML = `
-    <h1>Настройки и данные</h1>
+    <div class="page-head"><h1>Настройки и данные</h1>${mascot('gear', { size: 96 })}</div>
     <p role="status" id="status" class="status"></p>
 
     <section class="card" aria-labelledby="h-theme">
@@ -33,9 +33,9 @@ export async function renderSettings(root) {
     <section class="card" aria-labelledby="h-cat">
       <h2 id="h-cat" class="card-title">${icon('Sparkles', 22)}Ваш котик</h2>
       <form id="cat-form" novalidate>
-        ${catPickerHtml('cat', s.cat || DEFAULT_CAT)}
+        ${catPickerHtml('cat', s.cat || DEFAULT_CAT, s.unlockedCats || [DEFAULT_CAT])}
       </form>
-      <p class="hint">Котик меняется сразу на всех страницах сайта.</p>
+      <p class="hint">Котик меняется сразу на всех страницах сайта. Новые котики открываются за дни с записями и за шаги цикла.</p>
     </section>
 
     <section class="card metric-pulse" aria-labelledby="h-physio">

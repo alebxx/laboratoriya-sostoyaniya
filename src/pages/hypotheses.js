@@ -26,7 +26,7 @@ export async function renderHypotheses(root) {
   const tab = TABS.some(([t]) => t === getParam('tab')) ? getParam('tab') : 'check';
 
   root.innerHTML = `
-    <h1>Гипотезы</h1>
+    <div class="page-head"><h1>Гипотезы</h1>${mascot('lightbulb', { size: 96 })}</div>
     <nav class="tabs" aria-label="Режимы">
       ${TABS.map(([t, label, ic]) => `<a class="tab tab-${t}" href="#/hypotheses?tab=${t}" ${t === tab ? 'aria-current="page"' : ''}>${icon(ic, 18)}${label}</a>`).join('')}
     </nav>

@@ -4,6 +4,7 @@
 import { get, getAll, getSetting } from '../db/repo.js';
 import { cycleState } from '../logic/cycle.js';
 import { dayKeyFor } from '../logic/dates.js';
+import { mascot } from '../ui/mascot.js';
 import { icon } from '../ui/icons.js';
 
 export async function renderObserve(root) {
@@ -20,7 +21,7 @@ export async function renderObserve(root) {
     </a></li>`;
 
   root.innerHTML = `
-    <h1>Шаг 1. Наблюдай</h1>
+    <div class="page-head"><h1>Шаг 1. Наблюдай</h1>${mascot('magnifier', { size: 96 })}</div>
     <p class="lead">Каждый день — короткая запись и тест. Из этих наблюдений потом видно,
       что меняется вместе со стрессом, и становится понятно, что проверить на себе.</p>
     ${cycle.step === 'observe' ? `

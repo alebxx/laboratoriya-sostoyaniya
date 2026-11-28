@@ -54,7 +54,7 @@ export async function renderCharts(root) {
   let charts = []; // созданные графики — чтобы удалить их при перерисовке
 
   root.innerHTML = `
-    <h1>Шаг 2. Заметь</h1>
+    <div class="page-head"><h1>Шаг 2. Заметь</h1>${mascot('telescope', { size: 96 })}</div>
     <p class="lead">Что меняется вместе со стрессом и какие стратегии можно проверить. Графики ничего не оценивают — они только показывают значения.</p>
     ${hintsHtml(diary, today)}
     <h2>Карта состояния</h2>

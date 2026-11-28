@@ -151,6 +151,7 @@ docs/
 | Значки (Lucide) | `src/ui/icons.js` |
 | Котики-персонажи (список `CATS`), их позы | `src/ui/mascot.js` |
 | Карточки выбора котика | `src/ui/catPicker.js` |
+| За что открываются котики | `src/logic/unlocks.js` |
 | Схемы в «Как это устроено» | `src/data/learnDiagrams.js` |
 | Приветствие и мягкие поздравления | `src/logic/encourage.js` |
 

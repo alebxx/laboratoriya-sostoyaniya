@@ -13,7 +13,8 @@ import { isAfterDue } from '../logic/pilot.js';
 import { greetingFor, weeklyCheer } from '../logic/encourage.js';
 import { escapeHtml } from '../ui/helpers.js';
 import { icon } from '../ui/icons.js';
-import { mascot } from '../ui/mascot.js';
+import { mascot, catName } from '../ui/mascot.js';
+import { unlockText } from '../logic/unlocks.js';
 import { themePickerHtml, setupThemePicker } from '../ui/layout.js';
 import { dayKeyFor } from '../logic/dates.js';
 import { hasUserData } from '../db/exportImport.js';
@@ -85,6 +86,19 @@ export async function renderHome(root) {
       <li><strong>${cycle.finished.length}</strong><span>${plural(cycle.finished.length, 'стратегия проверена', 'стратегии проверено', 'стратегий проверено')}</span></li>
     </ul>
 
+    ${(settings.newCats || []).length ? `
+      <section class="card card-important with-mascot" id="new-cats" aria-labelledby="new-cats-title">
+        ${mascot('party', { size: 96, cat: settings.newCats.at(-1) })}
+        <div>
+          <h2 id="new-cats-title" style="margin:0">${settings.newCats.length === 1 ? 'Открыт новый котик' : 'Открыты новые котики'}: ${settings.newCats.map((id) => escapeHtml(catName(id))).join(', ')}</h2>
+          <p>За что: ${settings.newCats.map((id) => `${escapeHtml(catName(id))} — ${escapeHtml(unlockText(id))}`).join('; ')}.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#/settings">Выбрать котика</a>
+            <button type="button" class="btn" id="new-cats-ok">Понятно</button>
+          </div>
+        </div>
+      </section>` : ''}
+
     ${cheer ? `<p class="cheer">${icon('Sprout', 22)}<span>${cheer}</span></p>` : ''}
 
     ${remind ? `
@@ -140,6 +154,11 @@ export async function renderHome(root) {
     </section>`;
 
   setupThemePicker(root, 'home-theme');
+
+  root.querySelector('#new-cats-ok')?.addEventListener('click', async () => {
+    await setSetting('newCats', []);
+    root.querySelector('#new-cats').remove();
+  });
 
   const snoozeBtn = root.querySelector('#snooze');
   if (snoozeBtn) {

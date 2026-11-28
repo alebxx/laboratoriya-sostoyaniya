@@ -9,8 +9,10 @@ import {
 
 Chart.register(LineController, LineElement, PointElement, ScatterController, LinearScale, CategoryScale, Tooltip, Legend);
 
-// Шрифт графиков — тот же, что у сайта.
+// Шрифт графиков — тот же, что у всех надписей сайта: тот же размер и жирность.
 Chart.defaults.font.family = getComputedStyle(document.documentElement).getPropertyValue('--font').trim() || 'system-ui';
+Chart.defaults.font.size = 16;
+Chart.defaults.font.weight = '500';
 
 // Цвета берём из текущей темы (светлой или тёмной) — из CSS-переменных.
 export function themeColors() {

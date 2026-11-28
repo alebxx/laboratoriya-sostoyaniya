@@ -71,7 +71,7 @@ export function renderOnboarding(root) {
   // ----- Шаг 2. Возраст -----
   function step2() {
     root.innerHTML = `
-      <h1>Возраст</h1>
+      <div class="page-head"><h1>Возраст</h1>${mascot('lock', { size: 96 })}</div>
       <p class="step-label">Шаг 2 из 5</p>
       <section class="card">
         <p>Сайт рассчитан на пользователей ${MIN_AGE} лет и старше. Дату рождения мы не спрашиваем.</p>
@@ -116,7 +116,8 @@ export function renderOnboarding(root) {
       <form id="cat-form" class="card" novalidate>
         <p>Котик-исследователь будет встречать вас на сайте: здороваться, наблюдать вместе с вами и радоваться любому итогу проверки.
            Он ничего не оценивает. Сменить котика можно в любой момент в «Настройках и данных».</p>
-        ${catPickerHtml('cat', answers.cat)}
+        <p>Сначала доступна Пипетка, остальные котики открываются со временем: за дни с записями и за шаги цикла.</p>
+        ${catPickerHtml('cat', answers.cat, [DEFAULT_CAT])}
         <div class="actions">
           <button type="button" class="btn btn-ghost" id="backCat">Назад</button>
           <button type="submit" class="btn btn-primary">Дальше</button>
@@ -149,7 +150,7 @@ export function renderOnboarding(root) {
     ).join('');
 
     root.innerHTML = `
-      <h1>Основное устройство</h1>
+      <div class="page-head"><h1>Основное устройство</h1>${mascot('stopwatch', { size: 96 })}</div>
       <p class="step-label">Шаг 4 из 5</p>
       <form id="device-form" class="card">
         <p>Время реакции на разных устройствах измеряется по-разному: у экранов и сенсоров свои задержки.
@@ -186,7 +187,7 @@ export function renderOnboarding(root) {
   function stepCycle() {
     root.innerHTML = `
       <p class="step-label">Шаг 5 из 5</p>
-      <h1>Как это работает</h1>
+      <div class="page-head"><h1>Как это работает</h1>${mascot('sprouts', { size: 96 })}</div>
       <section class="card">
         <p>Сайт помогает найти, что именно <strong>вам</strong> помогает справляться со стрессом. Для этого есть цикл из четырёх шагов:</p>
         <ol class="cycle-steps">
