@@ -1,8 +1,11 @@
 // =====================================================================
 // Точка входа: отсюда запускается весь сайт.
 // =====================================================================
-// Шрифт Nunito лежит в проекте (лицензия SIL OFL 1.1) — без внешних запросов.
-import '@fontsource-variable/nunito';
+// Шрифты лежат в проекте (лицензия SIL OFL 1.1) — без внешних запросов.
+// Manrope — основной текст, Playfair Display (прямой и курсив) — заголовки.
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/playfair-display';
+import '@fontsource-variable/playfair-display/wght-italic.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';

@@ -2,7 +2,7 @@
    будущих стилей сайта; после подтверждения они перейдут в src/styles/. */
 
 :root {
-  --font: 'Nunito Variable', system-ui, sans-serif;
+  --font: 'Manrope Variable', system-ui, sans-serif;
   --radius: 18px;
   --radius-small: 12px;
 }

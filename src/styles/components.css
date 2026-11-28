@@ -57,19 +57,21 @@
   letter-spacing: 0.05em;
 }
 
-/* ----- Карточки: закруглённые, мягкая тень днём, светлее фона ночью ----- */
+/* ----- Карточки: полупрозрачные «стёкла» поверх цветного фона ----- */
 .card {
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
+  padding: 24px;
   margin: 16px 0;
 }
 
-/* «Важное» — мягкий оттенок акцента */
+/* «Важное» — мягкий лавандовый оттенок */
 .card-important {
-  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent-soft) 85%, transparent);
   border-color: transparent;
   box-shadow: none;
 }
@@ -97,8 +99,7 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 10px;
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-size: 1.25rem;
 }
 
 .notice {
@@ -235,13 +236,13 @@
   gap: 8px;
   min-height: 44px;
   min-width: 44px;
-  padding: 10px 20px;
-  border: 2px solid var(--accent);
+  padding: 12px 24px;
+  border: 1px solid var(--border-strong);
   border-radius: 999px;
-  background: var(--surface);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
   color: var(--text);
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s, transform 0.1s;
@@ -262,11 +263,13 @@
 
 .btn-primary {
   background: var(--accent);
+  border-color: var(--accent);
   color: var(--on-accent);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .btn-ghost {
@@ -560,8 +563,10 @@ legend {
   gap: 12px;
   height: 100%;
   min-height: 44px;
-  padding: 18px;
-  background: var(--surface);
+  padding: 20px;
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -1213,4 +1218,89 @@ tr.is-today {
   border-radius: 999px;
   border: 1px solid var(--border);
   font-weight: 700;
+}
+
+/* ----- «Светлая студия»: надзаголовок, выделенное слово, первый экран, цифры ----- */
+
+/* Надзаголовок: маленькие прописные буквы с разрядкой. */
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Слово с переходом цвета роза → лаванда (только в крупных заголовках). */
+.grad-text {
+  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .grad-text {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* Первый экран главной: заголовок слева, описание и кнопки справа. */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px 40px;
+  align-items: end;
+  padding: 24px 0 8px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 1.4rem + 4vw, 4.2rem);
+  line-height: 1.04;
+}
+
+.hero-side .lead {
+  margin: 0 0 18px;
+}
+
+.hero-side .mascot {
+  display: block;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 720px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Строка цифр под тонкой чертой. Только счётчики — без оценок. */
+.stats {
+  list-style: none;
+  margin: 28px 0 8px;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 56px;
+}
+
+.stats strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text);
+}
+
+.stats span {
+  color: var(--text-muted);
+}
+
+.hero .grad-text {
+  white-space: nowrap;
 }

@@ -1,7 +1,7 @@
 /* =====================================================================
-   Базовые стили: шрифт, отступы, шапка, меню.
-   Стиль — «тёплая домашняя лаборатория»: тёплый фон, много воздуха,
-   закруглённые формы. Все цвета — переменные из tokens.css.
+   Базовые стили: шрифт, отступы, фон, шапка, меню.
+   Стиль — «светлая студия»: молочный фон с мягкими цветными пятнами,
+   заголовки с засечками, много воздуха. Все цвета — переменные из tokens.css.
    ===================================================================== */
 
 *,
@@ -13,7 +13,7 @@
 html {
   font-family: var(--font);
   font-size: 100%;
-  line-height: 1.55;
+  line-height: 1.6;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -24,11 +24,31 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
+}
+
+/* Мягкие пятна цвета на фоне: лаванда слева сверху, персик справа, роза внизу.
+   Чистое украшение — под всем содержимым, не мешает нажатиям. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(42vmax 36vmax at 8% 4%, var(--blob-1), transparent 70%),
+    radial-gradient(40vmax 32vmax at 96% 2%, var(--blob-2), transparent 70%),
+    radial-gradient(46vmax 34vmax at 72% 104%, var(--blob-3), transparent 70%);
+}
+
+/* На экране теста — только его собственный фон, без украшений. */
+body.pvt-running::before {
+  display: none;
 }
 
 main {
   width: 100%;
-  max-width: 860px;
+  max-width: 1040px;
   margin: 0 auto;
   padding: 24px 16px 64px;
   flex: 1;
@@ -39,18 +59,30 @@ h1:focus {
   outline: none;
 }
 
+/* Заголовки — с засечками, крупные и лёгкие; курсив — для выделения. */
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
 h1 {
-  font-size: 1.85rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 8px 0 16px;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.3rem);
+  line-height: 1.08;
+  margin: 8px 0 18px;
 }
 
 h2 {
-  font-size: 1.3rem;
-  font-weight: 800;
-  margin: 28px 0 10px;
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+  line-height: 1.2;
+  margin: 32px 0 12px;
+}
+
+h1 em,
+h2 em {
+  font-style: italic;
+  font-weight: 700;
 }
 
 h3 {
@@ -68,6 +100,7 @@ h3 {
 a {
   color: var(--accent);
   text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
 }
 
 .icon {
@@ -100,11 +133,15 @@ a {
   top: 8px;
 }
 
-/* ----- Шапка ----- */
+/* ----- Шапка: лёгкая, поверх фона ----- */
 .site-header {
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
 .header-row {
@@ -120,12 +157,23 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
-  font-size: 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.45rem;
+  letter-spacing: -0.01em;
   color: var(--text);
   text-decoration: none;
   margin-right: auto;
   padding: 10px 0;
+}
+
+/* Точка перед названием — розово-лавандовая. */
+#logo-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--grad-a), var(--grad-b));
+  flex: none;
 }
 
 .logo .icon {
@@ -148,11 +196,16 @@ a {
   align-items: center;
   gap: 6px;
   min-height: 44px;
-  padding: 0 14px;
+  padding: 0 12px;
   border-radius: 999px;
-  color: var(--text);
+  color: var(--text-muted);
   text-decoration: none;
   font-weight: 600;
+}
+
+#main-nav a:hover,
+#main-nav a[aria-current='page'] {
+  color: var(--text);
 }
 
 #main-nav a .icon {
@@ -165,8 +218,7 @@ a {
 
 #main-nav a[aria-current='page'] {
   background: var(--accent-soft);
-  color: var(--text);
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
 #main-nav a[aria-current='page'] .icon {

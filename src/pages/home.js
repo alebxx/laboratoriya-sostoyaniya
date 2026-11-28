@@ -50,27 +50,40 @@ export async function renderHome(root) {
     experiments = await Promise.all(experiments.map((e) => ensureExperimentResult(e, ctx)));
   }
   const cycle = cycleState({ diaryDays, experiments, today });
-  const pvtToday = (await getAll('pvtSessions')).some((x) => x.day === today && x.status === 'completed' && !x.practice);
+  const sessions = (await getAll('pvtSessions')).filter((x) => x.status === 'completed' && !x.practice);
+  const pvtToday = sessions.some((x) => x.day === today);
+  const pvtCount = sessions.length;
+  const stepInfo = STEPS.find((x) => x.id === cycle.step);
+  const stepNumber = stepInfo.number;
+  const stepTitle = stepInfo.title.toLowerCase();
   const pssResults = await getAll('pss');
   const pssNote = settings.age13plus ? pssReminder(pssResults, canTake(pssResults, today).allowed) : null;
 
   root.innerHTML = `
-    <section class="card with-mascot" aria-labelledby="hello">
-      ${mascot(greetPose, { size: 96 })}
+    <section class="hero" aria-labelledby="hello">
       <div>
-        <h1 id="hello" style="margin:0">${greetingFor()}!</h1>
-        <p class="lead" style="margin:4px 0 0">${todayEntry
-          ? 'Запись за сегодня уже есть. Можно посмотреть графики или пройти тест.'
+        <p class="eyebrow">${greetingFor()} · шаг ${stepNumber} из 4: ${stepTitle}</p>
+        <h1 id="hello">Найдите, что помогает <em class="grad-text">именно вам</em>.</h1>
+      </div>
+      <div class="hero-side">
+        ${mascot(greetPose, { size: 72 })}
+        <p class="lead">${todayEntry
+          ? 'Запись за сегодня уже есть. Можно посмотреть, что заметно в данных, или пройти тест.'
           : evening
             ? 'Перед сном можно отметить, как прошёл день, — это займёт пару минут.'
             : 'Как прошёл день? Запись в дневнике займёт пару минут.'}</p>
-        <div class="actions" style="margin-top:12px">
-          ${todayEntry
-            ? `<a class="btn btn-primary" href="#/diary">${icon('NotebookPen', 18)}Открыть запись за сегодня</a>`
-            : `<a class="btn btn-primary" href="#/diary">${icon('NotebookPen', 18)}Заполнить дневник</a>`}
+        <div class="actions">
+          <a class="btn btn-primary" href="#/diary">${icon('NotebookPen', 18)}${todayEntry ? 'Открыть запись' : 'Заполнить дневник'}</a>
+          <a class="btn" href="#/learn">Как это устроено</a>
         </div>
       </div>
     </section>
+
+    <ul class="stats" aria-label="Ваши наблюдения в цифрах">
+      <li><strong>${cycle.observeCount}</strong><span>${plural(cycle.observeCount, 'день', 'дня', 'дней')} с записью</span></li>
+      <li><strong>${pvtCount}</strong><span>${plural(pvtCount, 'сеанс', 'сеанса', 'сеансов')} теста</span></li>
+      <li><strong>${cycle.finished.length}</strong><span>${plural(cycle.finished.length, 'стратегия проверена', 'стратегии проверено', 'стратегий проверено')}</span></li>
+    </ul>
 
     ${cheer ? `<p class="cheer">${icon('Sprout', 22)}<span>${cheer}</span></p>` : ''}
 
@@ -224,4 +237,13 @@ function stepCardHtml(cycle, { today, todayEntry, pvtToday }) {
       <h3>Сегодня</h3>
       ${tasks}
     </section>`;
+}
+
+// «1 день», «2 дня», «5 дней».
+function plural(n, one, few, many) {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
 }

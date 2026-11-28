@@ -79,7 +79,7 @@ export function setupLayout() {
   updateThemeButton();
 
   // Значок у логотипа и значки пунктов меню.
-  document.getElementById('logo-icon').innerHTML = icon('FlaskConical', 24);
+  // Значок логотипа — цветная точка (нарисована в base.css).
   for (const a of document.querySelectorAll('#main-nav a')) {
     const name = NAV_ICONS[a.getAttribute('href')];
     if (name) a.insertAdjacentHTML('afterbegin', icon(name, 18));
