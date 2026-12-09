@@ -1248,8 +1248,8 @@ tr.is-today {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   gap: 24px 40px;
-  align-items: end;
-  padding: 24px 0 8px;
+  align-items: center;
+  padding: 0 0 8px;
 }
 
 .hero h1 {

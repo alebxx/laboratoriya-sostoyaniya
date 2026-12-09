@@ -181,27 +181,58 @@ a {
   color: var(--accent);
 }
 
-/* ----- Меню ----- */
+/* ----- Меню: кнопки «Главная» и «Меню» в шапке -----
+   Список разделов выпадает под кнопкой «Меню»: при наведении мышки,
+   по нажатию (на телефоне и с клавиатуры). Сверху — четыре шага цикла,
+   под чертой — остальные разделы. */
+.menu-wrap {
+  position: relative;
+}
+
+#main-nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  padding-top: 8px; /* «мостик», чтобы меню не закрывалось, пока мышка переходит на список */
+  width: max-content;
+  min-width: 260px;
+  max-width: calc(100vw - 32px);
+}
+
+#main-nav.is-open {
+  display: block;
+}
+
+@media (hover: hover) {
+  .menu-wrap:hover:not(.is-closed) #main-nav {
+    display: block;
+  }
+}
+
 #main-nav ul {
   list-style: none;
-  margin: 0 auto;
-  padding: 0 16px 10px;
-  max-width: 1120px;
+  margin: 0;
+  padding: 8px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  box-shadow: var(--shadow-raised);
 }
 
 #main-nav a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   min-height: 44px;
-  padding: 0 12px;
-  border-radius: 999px;
+  padding: 0 14px;
+  border-radius: 10px;
   color: var(--text-muted);
   text-decoration: none;
-  font-weight: 600;
 }
 
 #main-nav a:hover,
@@ -217,7 +248,8 @@ a {
   background: var(--surface-sunken);
 }
 
-#main-nav a[aria-current='page'] {
+#main-nav a[aria-current='page'],
+.home-link[aria-current='page'] {
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px var(--border-strong);
 }
@@ -226,21 +258,23 @@ a {
   color: var(--accent);
 }
 
-.header-row .menu-toggle {
-  display: none;
+/* Кнопка «Меню» подсвечена, пока список открыт. */
+.menu-toggle[aria-expanded='true'] {
+  background: var(--surface-sunken);
 }
 
 /* Номер шага цикла в меню. */
 .nav-step {
   display: inline-grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: var(--surface-sunken);
   color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 700;
+  flex: none;
 }
 
 #main-nav a[aria-current='page'] .nav-step {
@@ -248,38 +282,29 @@ a {
   color: var(--on-accent, #fff);
 }
 
-/* Разделитель между шагами цикла и дополнительными разделами. */
+/* Черта между шагами цикла и остальными разделами. */
 .nav-sep {
-  width: 1px;
-  margin: 8px 6px;
+  height: 1px;
+  margin: 6px 10px;
   background: var(--border);
 }
 
-.nav-more a {
-  font-weight: 500;
-}
-
-/* На узком экране меню прячется под кнопку «Меню». */
-@media (max-width: 760px) {
-  .header-row .menu-toggle {
-    display: inline-flex;
+/* На узком экране у кнопок «Главная» и «Тема» остаются только значки
+   (названия остаются для программ чтения с экрана), у «Меню» — значок и слово. */
+@media (max-width: 560px) {
+  .logo {
+    font-size: 1.1rem;
   }
-  #main-nav {
+  .header-row {
+    gap: 4px;
+  }
+  .header-row .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .home-link .btn-label,
+  #theme-toggle .btn-label {
     display: none;
-  }
-  #main-nav.is-open {
-    display: block;
-  }
-  #main-nav ul {
-    flex-direction: column;
-  }
-  #main-nav a {
-    width: 100%;
-  }
-  .nav-sep {
-    width: auto;
-    height: 1px;
-    margin: 6px 14px;
   }
 }
 
@@ -291,8 +316,8 @@ a {
 }
 
 /* Во время первого входа меню не показываем. */
-body.is-onboarding #main-nav,
-body.is-onboarding .header-row .menu-toggle {
+body.is-onboarding .menu-wrap,
+body.is-onboarding .home-link {
   display: none;
 }
 

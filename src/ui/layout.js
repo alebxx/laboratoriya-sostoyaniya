@@ -65,7 +65,7 @@ function updateThemeButton() {
   if (btn) {
     const name = THEME_NAMES[getTheme()];
     // На узком экране часть «: дневная» скрывается стилями (класс theme-name).
-    btn.innerHTML = `${icon(THEME_ICONS[getTheme()], 18)}<span>Тема<span class="theme-name">: ${name}</span></span>`;
+    btn.innerHTML = `${icon(THEME_ICONS[getTheme()], 18)}<span class="btn-label">Тема<span class="theme-name">: ${name}</span></span>`;
     btn.setAttribute('aria-label', `Тема оформления: ${name}. Нажмите, чтобы сменить`);
   }
 }
@@ -80,10 +80,11 @@ export function setupLayout() {
 
   // Значок у логотипа и значки пунктов меню.
   // Значок логотипа — цветная точка (нарисована в base.css).
-  for (const a of document.querySelectorAll('#main-nav a')) {
+  for (const a of document.querySelectorAll('#main-nav a, .home-link')) {
     const name = NAV_ICONS[a.getAttribute('href')];
     if (name) a.insertAdjacentHTML('afterbegin', icon(name, 18));
   }
+  document.getElementById('menu-toggle').insertAdjacentHTML('afterbegin', icon('Menu', 18));
 
   // Плашка «нет интернета» (сайт при этом продолжает работать).
   const offline = document.getElementById('offline-banner');
@@ -100,20 +101,37 @@ export function setupLayout() {
     if (getTheme() === 'system') window.dispatchEvent(new Event('themechange'));
   });
 
-  // Меню на телефоне открывается и закрывается кнопкой.
+  // Меню: открывается при наведении мышки (это делает CSS) и по нажатию на кнопку —
+  // на телефоне и с клавиатуры. Закрывается по второму нажатию, по Escape,
+  // по нажатию мимо меню и после выбора раздела.
   const menuBtn = document.getElementById('menu-toggle');
   const nav = document.getElementById('main-nav');
-  menuBtn.addEventListener('click', () => {
-    const open = menuBtn.getAttribute('aria-expanded') === 'true';
-    menuBtn.setAttribute('aria-expanded', String(!open));
-    nav.classList.toggle('is-open', !open);
-  });
-  // После выбора раздела меню закрывается.
+  const wrap = document.getElementById('menu-wrap');
+  const setOpen = (open) => {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('is-open', open);
+  };
+  menuBtn.addEventListener('click', () => setOpen(menuBtn.getAttribute('aria-expanded') !== 'true'));
   nav.addEventListener('click', (e) => {
     if (e.target.closest('a')) {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      nav.classList.remove('is-open');
+      setOpen(false);
+      menuBtn.blur();
+      // Мышка ещё над меню — прячем его, пока она не уйдёт (иначе меню висит открытым).
+      wrap.classList.add('is-closed');
     }
+  });
+  wrap.addEventListener('mouseleave', () => wrap.classList.remove('is-closed'));
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+  wrap.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      setOpen(false);
+      menuBtn.focus();
+    }
+  });
+  wrap.addEventListener('focusout', (e) => {
+    if (!wrap.contains(e.relatedTarget)) setOpen(false);
   });
 
   // «Перейти к содержимому» — для тех, кто пользуется клавиатурой.
@@ -133,7 +151,7 @@ const SECTION_OF = {
 export function markCurrentNav(path) {
   const first = path.split('/')[1] || '';
   const section = '/' + (SECTION_OF[first] || first);
-  for (const a of document.querySelectorAll('#main-nav a')) {
+  for (const a of document.querySelectorAll('#main-nav a, .home-link')) {
     if (a.getAttribute('href') === '#' + section) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }

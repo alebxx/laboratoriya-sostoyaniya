@@ -8,14 +8,14 @@ import {
   House, NotebookPen, Timer, HeartPulse, ChartLine, FlaskConical, ClipboardCheck, Wind, BookOpen, Settings, Users,
   GraduationCap, Briefcase, Heart, Moon, Ellipsis, MessageCircleQuestion, ClipboardList, Lock, Search, Lightbulb,
   Gauge, BatteryLow, Brain, Smile, Check, Sprout, Sun, SunMoon, Download, Upload, Trash2, Info, ArrowLeft, Shuffle,
-  Coffee, WifiOff, Sparkles, Plus, Activity, Shield, Eye, Backpack, Library, ArrowRight, Repeat, Telescope,
+  Coffee, WifiOff, Sparkles, Plus, Activity, Shield, Eye, Backpack, Library, ArrowRight, Repeat, Telescope, Menu,
 } from 'lucide';
 
 const ICONS = {
   House, NotebookPen, Timer, HeartPulse, ChartLine, FlaskConical, ClipboardCheck, Wind, BookOpen, Settings, Users,
   GraduationCap, Briefcase, Heart, Moon, Ellipsis, MessageCircleQuestion, ClipboardList, Lock, Search, Lightbulb,
   Gauge, BatteryLow, Brain, Smile, Check, Sprout, Sun, SunMoon, Download, Upload, Trash2, Info, ArrowLeft, Shuffle,
-  Coffee, WifiOff, Sparkles, Plus, Activity, Shield, Eye, Backpack, Library, ArrowRight, Repeat, Telescope,
+  Coffee, WifiOff, Sparkles, Plus, Activity, Shield, Eye, Backpack, Library, ArrowRight, Repeat, Telescope, Menu,
 };
 
 // Иконка — декоративная (скрыта от программ чтения с экрана: рядом всегда есть текст).
