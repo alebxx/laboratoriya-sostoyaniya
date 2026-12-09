@@ -10,7 +10,7 @@ import { cycleState, STEPS, experimentProgress, toolkitVerdict, TOOLKIT_LABELS, 
 import { canTake } from '../logic/pss.js';
 import { getStrategy } from '../data/strategies.js';
 import { isAfterDue } from '../logic/pilot.js';
-import { greetingFor, weeklyCheer } from '../logic/encourage.js';
+import { weeklyCheer } from '../logic/encourage.js';
 import { escapeHtml } from '../ui/helpers.js';
 import { icon } from '../ui/icons.js';
 import { mascot, catName } from '../ui/mascot.js';
@@ -54,25 +54,17 @@ export async function renderHome(root) {
   const sessions = (await getAll('pvtSessions')).filter((x) => x.status === 'completed' && !x.practice);
   const pvtToday = sessions.some((x) => x.day === today);
   const pvtCount = sessions.length;
-  const stepInfo = STEPS.find((x) => x.id === cycle.step);
-  const stepNumber = stepInfo.number;
-  const stepTitle = stepInfo.title.toLowerCase();
   const pssResults = await getAll('pss');
   const pssNote = settings.age13plus ? pssReminder(pssResults, canTake(pssResults, today).allowed) : null;
 
   root.innerHTML = `
     <section class="hero" aria-labelledby="hello">
       <div>
-        <p class="eyebrow">${greetingFor()} · шаг ${stepNumber} из 4: ${stepTitle}</p>
         <h1 id="hello">Найдите, что помогает <em class="grad-text">именно вам</em>.</h1>
       </div>
       <div class="hero-side">
         ${mascot(greetPose, { size: 72 })}
-        <p class="lead">${todayEntry
-          ? 'Запись за сегодня уже есть. Можно посмотреть, что заметно в данных, или пройти тест.'
-          : evening
-            ? 'Перед сном можно отметить, как прошёл день, — это займёт пару минут.'
-            : 'Как прошёл день? Запись в дневнике займёт пару минут.'}</p>
+        <p class="hero-ask">Как прошёл день? Поделись!</p>
         <div class="actions">
           <a class="btn btn-primary" href="#/diary">${icon('NotebookPen', 18)}${todayEntry ? 'Открыть запись' : 'Заполнить дневник'}</a>
           <a class="btn" href="#/learn">Как это устроено</a>
